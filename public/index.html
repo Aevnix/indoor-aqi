@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indoor AQI Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Indoor AQI Estimator</h1>
+
+  <!-- Coordinates input -->
+  <div class="box">
+    <h3>Enter Coordinates</h3>
+    <label>Latitude: <input id="lat" type="text" placeholder="e.g., 19.2183"></label>
+    <label>Longitude: <input id="lon" type="text" placeholder="e.g., 72.9781"></label>
+  </div>
+
+  <!-- Outdoor condition questions -->
+  <div class="box">
+    <h3>Outdoor Conditions</h3>
+    <label>Dust:
+      <select id="out-dust">
+        <option value="low">Low</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+    <label>Smoke:
+      <select id="out-smoke">
+        <option value="low">Low</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+    <label>Number of People:
+      <select id="out-people">
+        <option value="low">Low</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+    <label>Weather:
+      <select id="out-weather">
+        <option value="normal">Normal</option>
+        <option value="rainy">Rainy</option>
+        <option value="windy">Windy</option>
+      </select>
+    </label>
+    <label>Nearby Industry/Construction:
+      <select id="out-industry">
+        <option value="no">No</option>
+        <option value="yes">Yes</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Indoor condition questions -->
+  <div class="box">
+    <h3>Indoor Conditions</h3>
+    <label>Windows Open?
+      <select id="windows">
+        <option value="yes">Yes</option>
+        <option value="no" selected>No</option>
+      </select>
+    </label>
+    <label>Air Purifier in Use?
+      <select id="purifier">
+        <option value="yes">Yes</option>
+        <option value="no" selected>No</option>
+      </select>
+    </label>
+    <label>Dust:
+      <select id="in-dust">
+        <option value="low">Low</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+    <label>Smoke:
+      <select id="in-smoke">
+        <option value="low">Low</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+    <label>Ventilation System (Fan/AC):
+      <select id="ventilation">
+        <option value="on">On</option>
+        <option value="off">Off</option>
+      </select
+    </label>
+    <label>Room Size:
+      <select id="room-size">
+        <option value="small">Small</option>
+        <option value="large">Large</option>
+      </select>
+    </label>
+    <button onclick="fetchAQI()">Get AQI</button>
+  </div>
+
+  <!-- Output -->
+  <div class="box" id="outdoor">
+    <h3>Outdoor AQI</h3>
+    <p id="outdoor-aqi">--</p>
+  </div>
+
+  <div class="box" id="indoor">
+    <h3>Indoor AQI (Estimated)</h3>
+    <p id="indoor-aqi">--</p>
+  </div>
+
+  <div class="box" id="advice">
+    <h3>Suggestion</h3>
+    <p id="suggestion">--</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
